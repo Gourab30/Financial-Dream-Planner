@@ -1,8 +1,9 @@
 
 import os
+
 import requests
 from dotenv import load_dotenv
- 
+
 load_dotenv(override=True)
  
 GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"
@@ -50,7 +51,7 @@ def get_advisor_note(plan: dict) -> str:
         debug = f"Groq returned {res.status_code}: {res.text[:300]}"
         print(f"[advisor] {debug}")
         return f"{FALLBACK_NOTE}\n\n[debug: {debug}]"
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         debug = f"Groq request failed: {e}"
         print(f"[advisor] {debug}")
         return f"{FALLBACK_NOTE}\n\n[debug: {debug}]"

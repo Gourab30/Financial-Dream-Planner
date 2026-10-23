@@ -9,11 +9,11 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from src.schemas import PlanRequest, PlanResponse
-from src.planner import FinancialPlanner
-from src.goal_cost_lookup import GoalCostLookup
 from src.advisor import get_advisor_note
+from src.goal_cost_lookup import GoalCostLookup
+from src.planner import FinancialPlanner
 from src.rag.rag_engine import RAGEngine
+from src.schemas import PlanRequest, PlanResponse
 
 app = FastAPI(title="AI Financial Dream Planner")
 
@@ -58,7 +58,7 @@ def create_plan(request: PlanRequest):
             expected_return=request.expected_investment_return,
             marriage_years=request.marriage_years,
             car_years=request.car_years,
-            # home_years=request.home_years,
+            home_years=request.home_years,
             name=request.name,
         )
     except ValueError as e:
@@ -78,7 +78,7 @@ def create_plan_with_advice(request: PlanRequest):
             expected_return=request.expected_investment_return,
             marriage_years=request.marriage_years,
             car_years=request.car_years,
-            # home_years=request.home_years,
+            home_years=request.home_years,
             name=request.name,
         )
         plan["ai_advisor_feedback"] = get_advisor_note(plan)

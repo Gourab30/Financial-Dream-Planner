@@ -34,8 +34,8 @@ except ImportError:
 
 from src.financial_calculator import FinancialCalculator
 from src.goal_cost_lookup import GoalCostLookup
-from src.planner import FinancialPlanner
 from src.groq_agent import GroqAgent
+from src.planner import FinancialPlanner
 
 calc = FinancialCalculator()
 lookup = GoalCostLookup()
@@ -196,7 +196,7 @@ if __name__ == "__main__":
             fn()
             print(f"PASS - {name}")
             passed += 1
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             print(f"FAIL - {name}: {e}")
             traceback.print_exc()
             failed += 1

@@ -30,8 +30,8 @@ import sys
 import requests
 from dotenv import load_dotenv
 
-from src.planner import FinancialPlanner
 from src.goal_cost_lookup import GoalCostLookup
+from src.planner import FinancialPlanner
 from src.rag.rag_engine import RAGEngine
 
 load_dotenv()

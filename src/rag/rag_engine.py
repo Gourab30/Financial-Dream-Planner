@@ -1,6 +1,7 @@
 
-import os
 import glob
+import os
+
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -31,7 +32,7 @@ def _chunk_text(text: str, source: str) -> list:
 class RAGEngine:
     def __init__(self, kb_dir: str = KB_DIR):
         self.kb_dir = kb_dir
-        self.chunks = []
+        self.chunks: list[dict[str, str]] = []
         self._load_and_index()
 
     def _load_and_index(self):

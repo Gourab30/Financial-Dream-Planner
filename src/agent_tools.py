@@ -6,7 +6,7 @@ while these functions are deterministic and reproducible. The Agent's ONLY
 job is to decide which tool(s) to call and with what arguments; it is never
 allowed to compute a financial number itself.
 """
-from src.financial_calculator import FinancialCalculator, DEFAULT_ANNUAL_INFLATION
+from src.financial_calculator import DEFAULT_ANNUAL_INFLATION, FinancialCalculator
 from src.goal_cost_lookup import GoalCostLookup
 from src.salary_predictor import SalaryPredictor
 

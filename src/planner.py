@@ -1,4 +1,4 @@
-from src.financial_calculator import FinancialCalculator, DEFAULT_ANNUAL_INFLATION
+from src.financial_calculator import DEFAULT_ANNUAL_INFLATION, FinancialCalculator
 from src.goal_cost_lookup import GoalCostLookup
 from src.salary_predictor import SalaryPredictor
 
@@ -31,8 +31,8 @@ class FinancialPlanner:
 
     def generate_plan(self, age: int, city: str, education: str, job_role: str,
                        savings_percent: float, expected_return: float = 0.09,
-                       marriage_years: int = None, car_years: int = None, home_years: int = None,
-                       name: str = None, annual_inflation: float = DEFAULT_ANNUAL_INFLATION) -> dict:
+                       marriage_years: int | None = None, car_years: int | None = None, home_years: int | None = None,
+                       name: str | None = None, annual_inflation: float = DEFAULT_ANNUAL_INFLATION) -> dict:
 
         if not any([marriage_years, car_years, home_years]):
             raise ValueError("At least one goal (marriage_years, car_years or home_years) must be provided")
