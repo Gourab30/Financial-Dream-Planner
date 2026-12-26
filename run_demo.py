@@ -5,16 +5,12 @@ PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from src.train_model import train_and_evaluate
+
 from src.planner import FinancialPlanner
 from src.groq_agent import GroqAgent
 
 
 def main():
-    print("--- 1. Training & Evaluating Salary Prediction Models ---")
-    train_and_evaluate()
-
-    print("\n--- 2. Generating Sample Goal-wise Financial Plan ---")
     planner = FinancialPlanner()
     plan = planner.generate_plan(
         age=22,
@@ -42,7 +38,9 @@ def main():
     print(result)
 
     print("\n--- 4. Sample RAG Knowledge Question ---")
-    print(agent.handle_message("Why is an emergency fund recommended before investing?"))
+    print(
+        agent.handle_message("Why is an emergency fund recommended before investing?")
+    )
 
 
 if __name__ == "__main__":

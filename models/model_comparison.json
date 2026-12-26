@@ -1,27 +1,109 @@
 {
+  "dataset": "Fliar Research India Salary Data 2026 sample (CC BY-NC 4.0)",
+  "source_rows": 12958,
+  "clean_rows": 6620,
+  "source_sha256": "bd6d4bb7741ef897a387422c12bd6092605b371442690b40af8ec4840e99d193",
+  "features_used": [
+    "City",
+    "Role_Family",
+    "Experience_Band"
+  ],
+  "target": "Monthly advertised salary midpoint in INR",
   "results": {
-    "LinearRegression": {
-      "MAE": 8597.81,
-      "R2": 0.8674
+    "MedianBaseline": {
+      "CV_MAE": 59110.62,
+      "CV_MAE_std": 7696.83,
+      "CV_R2": -0.1316
     },
-    "DecisionTreeRegressor": {
-      "MAE": 10440.55,
-      "R2": 0.789
+    "RidgeLog": {
+      "CV_MAE": 50291.64,
+      "CV_MAE_std": 8048.74,
+      "CV_R2": 0.1511
     },
-    "RandomForestRegressor": {
-      "MAE": 8084.29,
-      "R2": 0.854
+    "RandomForest": {
+      "CV_MAE": 55013.18,
+      "CV_MAE_std": 8188.86,
+      "CV_R2": 0.2132
+    },
+    "GradientBoosting": {
+      "CV_MAE": 49474.52,
+      "CV_MAE_std": 7603.93,
+      "CV_R2": 0.1392
     }
   },
-  "selected_model": "LinearRegression",
-  "selection_rule": "Highest R2 on held-out test set; ties broken by lowest MAE.",
-  "features_used": [
-    "Age",
-    "City",
-    "Education",
-    "Job_Role"
-  ],
-  "excluded_features": [
-    "Experience (fresher rule - all users assumed to be freshers)"
-  ]
+  "selected_model": "GradientBoosting",
+  "selection_rule": "Lowest 5-fold employer-grouped cross-validation MAE",
+  "split_rows": {
+    "train": 3713,
+    "calibration": 1547,
+    "test": 1360
+  },
+  "split_employers": {
+    "train": 859,
+    "calibration": 287,
+    "test": 287
+  },
+  "test_metrics": {
+    "MAE": 43408.86,
+    "MedianAE": 17755.16,
+    "R2": 0.1652
+  },
+  "test_by_experience": {
+    "0-1 yrs": {
+      "rows": 285,
+      "MAE": 13320.92,
+      "MedianAE": 8970.83,
+      "R2": -0.0576,
+      "interval_coverage": 0.8491,
+      "radius_inr": 24562.96
+    },
+    "2-3 yrs": {
+      "rows": 422,
+      "MAE": 28066.01,
+      "MedianAE": 15100.0,
+      "R2": -0.0116,
+      "interval_coverage": 0.9431,
+      "radius_inr": 85440.21
+    },
+    "4-6 yrs": {
+      "rows": 379,
+      "MAE": 48798.48,
+      "MedianAE": 26203.52,
+      "R2": -0.026,
+      "interval_coverage": 0.9156,
+      "radius_inr": 134946.31
+    },
+    "7-10 yrs": {
+      "rows": 203,
+      "MAE": 72824.87,
+      "MedianAE": 34956.41,
+      "R2": -0.1252,
+      "interval_coverage": 0.9458,
+      "radius_inr": 231405.79
+    },
+    "11-15 yrs": {
+      "rows": 56,
+      "MAE": 141408.68,
+      "MedianAE": 60135.36,
+      "R2": -0.0263,
+      "interval_coverage": 0.7321,
+      "radius_inr": 135023.54
+    },
+    "16+ yrs": {
+      "rows": 15,
+      "MAE": 146584.22,
+      "MedianAE": 131082.4,
+      "R2": -0.1205,
+      "interval_coverage": 0.6,
+      "radius_inr": 135023.54
+    }
+  },
+  "interval": {
+    "nominal_coverage": 0.9,
+    "test_coverage": 0.9037,
+    "radius_inr": 135023.54
+  },
+  "seed": 42,
+  "sklearn_version": "1.8.0",
+  "limitations": "Advertised salaries are not verified take-home earnings. Predictions and intervals are uncertain."
 }

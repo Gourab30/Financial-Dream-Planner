@@ -1,6 +1,6 @@
-
-import os
 import glob
+import os
+
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -31,7 +31,7 @@ def _chunk_text(text: str, source: str) -> list:
 class RAGEngine:
     def __init__(self, kb_dir: str = KB_DIR):
         self.kb_dir = kb_dir
-        self.chunks = []
+        self.chunks: list[dict[str, str]] = []
         self._load_and_index()
 
     def _load_and_index(self):
@@ -48,12 +48,27 @@ class RAGEngine:
         self.matrix = self.vectorizer.fit_transform(corpus).toarray()
 
     def retrieve(self, query: str, top_k: int = 3) -> list:
+        query = {
+            "sip": "systematic investment plan",
+            "emi": "monthly emi",
+            "rag": "local knowledge",
+        }.get(
+            query.strip()
+            .lower()
+            .rstrip("?")
+            .removeprefix("what is ")
+            .removeprefix("an ")
+            .removeprefix("a "),
+            query,
+        )
         query_vec = self.vectorizer.transform([query]).toarray()[0]
         query_terms_present = query_vec > 0
         n_query_terms = int(query_terms_present.sum())
 
         scores = cosine_similarity([query_vec], self.matrix)[0]
-        ranked = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:top_k]
+        ranked = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[
+            :top_k
+        ]
 
         results = []
         for i in ranked:
@@ -65,11 +80,13 @@ class RAGEngine:
             # capital of France?" in a finance chunk
             if shared_terms < MIN_SHARED_TERMS or n_query_terms < MIN_SHARED_TERMS:
                 continue
-            results.append({
-                "text": self.chunks[i]["text"],
-                "source": self.chunks[i]["source"],
-                "score": round(float(scores[i]), 4),
-            })
+            results.append(
+                {
+                    "text": self.chunks[i]["text"],
+                    "source": self.chunks[i]["source"],
+                    "score": round(float(scores[i]), 4),
+                }
+            )
         return results
 
     def answer(self, query: str, top_k: int = 3) -> dict:
@@ -82,9 +99,11 @@ class RAGEngine:
                 "grounded": False,
                 "sources": [],
             }
-        combined = " ".join(r["text"] for r in retrieved)
+        combined = "\n\n".join(f"[{r['source']}] {r['text']}" for r in retrieved)
         return {
             "answer": combined,
             "grounded": True,
-            "sources": [{"source": r["source"], "score": r["score"]} for r in retrieved],
+            "sources": [
+                {"source": r["source"], "score": r["score"]} for r in retrieved
+            ],
         }

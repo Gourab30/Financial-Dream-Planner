@@ -1,0 +1,188 @@
+{
+  "model_version": "1.0.0",
+  "selected_model": "LinearRegression",
+  "dataset_summary": {
+    "total_samples": 100,
+    "features_used": [
+      "Age",
+      "City",
+      "Education",
+      "Job_Role"
+    ],
+    "target": "Monthly_Salary",
+    "train_size": 80,
+    "test_size": 20
+  },
+  "data_leakage_audit": {
+    "fresher_rule_violated": false,
+    "has_experience_column": false,
+    "exact_duplicate_rows": 0,
+    "duplicate_feature_profiles": 0,
+    "numeric_correlations_with_target": {
+      "Age": 0.9332
+    },
+    "pipeline_encapsulation": "ColumnTransformer and OneHotEncoder are encapsulated inside sklearn.pipeline.Pipeline, ensuring zero data leakage from validation/test folds into training preprocessor.",
+    "leakage_detected": false
+  },
+  "models_evaluation": {
+    "LinearRegression": {
+      "test_split_metrics": {
+        "r2": 0.8674,
+        "mae_inr": 8597.81,
+        "rmse_inr": 9759.65,
+        "mape_pct": 17.36,
+        "within_10_pct_accuracy": 25.0
+      },
+      "5fold_cv_mean_metrics": {
+        "r2": 0.868,
+        "mae_inr": 7497.53,
+        "rmse_inr": 9117.18,
+        "mape_pct": 15.95,
+        "within_10_pct_accuracy": 39.0
+      },
+      "cv_folds": [
+        {
+          "r2": 0.8674,
+          "mae_inr": 8597.81,
+          "rmse_inr": 9759.65,
+          "mape_pct": 17.36,
+          "within_10_pct_accuracy": 25.0
+        },
+        {
+          "r2": 0.814,
+          "mae_inr": 7263.4,
+          "rmse_inr": 8942.17,
+          "mape_pct": 14.45,
+          "within_10_pct_accuracy": 40.0
+        },
+        {
+          "r2": 0.8311,
+          "mae_inr": 8013.7,
+          "rmse_inr": 10238.39,
+          "mape_pct": 15.77,
+          "within_10_pct_accuracy": 35.0
+        },
+        {
+          "r2": 0.9423,
+          "mae_inr": 5349.1,
+          "rmse_inr": 6765.84,
+          "mape_pct": 12.49,
+          "within_10_pct_accuracy": 60.0
+        },
+        {
+          "r2": 0.8852,
+          "mae_inr": 8263.62,
+          "rmse_inr": 9879.83,
+          "mape_pct": 19.69,
+          "within_10_pct_accuracy": 35.0
+        }
+      ]
+    },
+    "RandomForestRegressor": {
+      "test_split_metrics": {
+        "r2": 0.854,
+        "mae_inr": 8084.29,
+        "rmse_inr": 10241.09,
+        "mape_pct": 14.46,
+        "within_10_pct_accuracy": 50.0
+      },
+      "5fold_cv_mean_metrics": {
+        "r2": 0.8605,
+        "mae_inr": 7599.27,
+        "rmse_inr": 9367.73,
+        "mape_pct": 15.31,
+        "within_10_pct_accuracy": 42.0
+      },
+      "cv_folds": [
+        {
+          "r2": 0.8556,
+          "mae_inr": 7995.78,
+          "rmse_inr": 10187.26,
+          "mape_pct": 14.35,
+          "within_10_pct_accuracy": 40.0
+        },
+        {
+          "r2": 0.7692,
+          "mae_inr": 7625.69,
+          "rmse_inr": 9961.51,
+          "mape_pct": 13.3,
+          "within_10_pct_accuracy": 50.0
+        },
+        {
+          "r2": 0.866,
+          "mae_inr": 8305.48,
+          "rmse_inr": 9119.98,
+          "mape_pct": 16.81,
+          "within_10_pct_accuracy": 25.0
+        },
+        {
+          "r2": 0.9024,
+          "mae_inr": 6929.96,
+          "rmse_inr": 8796.24,
+          "mape_pct": 15.45,
+          "within_10_pct_accuracy": 40.0
+        },
+        {
+          "r2": 0.9095,
+          "mae_inr": 7139.45,
+          "rmse_inr": 8773.67,
+          "mape_pct": 16.65,
+          "within_10_pct_accuracy": 55.0
+        }
+      ]
+    },
+    "DecisionTreeRegressor": {
+      "test_split_metrics": {
+        "r2": 0.789,
+        "mae_inr": 10440.55,
+        "rmse_inr": 12312.92,
+        "mape_pct": 19.32,
+        "within_10_pct_accuracy": 25.0
+      },
+      "5fold_cv_mean_metrics": {
+        "r2": 0.766,
+        "mae_inr": 9700.61,
+        "rmse_inr": 11919.42,
+        "mape_pct": 18.84,
+        "within_10_pct_accuracy": 32.0
+      },
+      "cv_folds": [
+        {
+          "r2": 0.789,
+          "mae_inr": 10440.55,
+          "rmse_inr": 12312.92,
+          "mape_pct": 19.32,
+          "within_10_pct_accuracy": 25.0
+        },
+        {
+          "r2": 0.5619,
+          "mae_inr": 10814.64,
+          "rmse_inr": 13723.62,
+          "mape_pct": 19.83,
+          "within_10_pct_accuracy": 30.0
+        },
+        {
+          "r2": 0.7803,
+          "mae_inr": 9407.18,
+          "rmse_inr": 11675.27,
+          "mape_pct": 17.13,
+          "within_10_pct_accuracy": 25.0
+        },
+        {
+          "r2": 0.8005,
+          "mae_inr": 10359.44,
+          "rmse_inr": 12575.97,
+          "mape_pct": 22.45,
+          "within_10_pct_accuracy": 40.0
+        },
+        {
+          "r2": 0.8981,
+          "mae_inr": 7481.22,
+          "rmse_inr": 9309.32,
+          "mape_pct": 15.47,
+          "within_10_pct_accuracy": 40.0
+        }
+      ]
+    }
+  }
+}
