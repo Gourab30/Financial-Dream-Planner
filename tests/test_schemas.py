@@ -83,6 +83,11 @@ def test_plan_request_invalid_expected_return():
 def test_goal_result_and_plan_response_serialization():
     goal = GoalResult(
         goal_type="Marriage",
+        current_savings=0,
+        allocated_monthly_sip=10000,
+        projected_balance=750000,
+        progress_percent=70,
+        cost_source="Override",
         years=5,
         base_cost_today=800000.0,
         future_cost=1070000.0,
@@ -92,6 +97,12 @@ def test_goal_result_and_plan_response_serialization():
     )
     res = PlanResponse(
         name="Test",
+        actual_monthly_income=None,
+        budget_monthly_income=40000,
+        salary_estimate=None,
+        monthly_expenses=0,
+        monthly_emi=0,
+        projection=[],
         predicted_monthly_salary=50000.0,
         available_monthly_capacity=10000.0,
         goals=[goal],

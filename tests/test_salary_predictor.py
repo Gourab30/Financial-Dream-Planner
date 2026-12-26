@@ -9,7 +9,7 @@ from src.salary_predictor import SalaryPredictor
 
 
 def test_salary_predictor_missing_model_raises():
-    with pytest.raises(FileNotFoundError, match="No trained model found"):
+    with pytest.raises(FileNotFoundError, match="Trained model missing"):
         SalaryPredictor(model_path="models/non_existent_model.pkl")
 
 
@@ -23,19 +23,12 @@ def test_predict_monthly_salary_valid():
 
 def test_predict_monthly_salary_unseen_categories():
     predictor = SalaryPredictor()
-    # Unseen city, education, job role should be handled gracefully by OneHotEncoder(handle_unknown='ignore')
-    salary = predictor.predict_monthly_salary(age=25, city="Gotham", education="PhD in Robotics", job_role="Quantum Architect")
-    assert isinstance(salary, float)
-    assert salary >= 0.0
+    with pytest.raises(ValueError):
+        predictor.estimate("Gotham","software-eng")
 
-
-def test_predict_monthly_salary_non_negative_clamp():
-    predictor = SalaryPredictor()
-    # Extreme edge input should never return a negative salary
-    salary = predictor.predict_monthly_salary(age=1, city="Unknown", education="None", job_role="None")
-    assert isinstance(salary, float)
-    assert salary >= 0.0
-
+def test_salary_interval():
+    result=SalaryPredictor().estimate("Bangalore","Software Engineer")
+    assert 0<=result["lower"]<=result["monthly_salary"]<=result["upper"]
 
 def test_predict_monthly_salary_whitespace_handling():
     predictor = SalaryPredictor()

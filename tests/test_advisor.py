@@ -12,7 +12,7 @@ def test_advisor_empty_api_key():
     with patch.object(advisor, "API_KEY", ""):
         note = advisor.get_advisor_note({"predicted_monthly_salary": 50000})
         assert "Groq API unavailable" in note
-        assert "GROQ_API_KEY is empty" in note
+        assert "GROQ_API_KEY is empty" not in note
 
 
 def test_advisor_success_200():
@@ -46,7 +46,7 @@ def test_advisor_api_error_response():
     ):
             note = advisor.get_advisor_note({"predicted_monthly_salary": 50000})
             assert "Groq API unavailable" in note
-            assert "Groq returned 500" in note
+            assert "Groq returned 500" not in note
 
 
 def test_advisor_network_exception():
@@ -56,4 +56,4 @@ def test_advisor_network_exception():
     ):
             note = advisor.get_advisor_note({"predicted_monthly_salary": 50000})
             assert "Groq API unavailable" in note
-            assert "Network down" in note
+            assert "Network down" not in note

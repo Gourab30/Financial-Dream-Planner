@@ -1,0 +1,17 @@
+**
+!requirements.txt
+!main.py
+!frontend/
+!frontend/**
+!src/
+!src/**
+!models/
+!models/salary_model.pkl
+!data/
+!data/city_goal_costs.csv
+!data/source/
+!data/source/LICENSE.txt
+**/__pycache__/
+**/.env*
+**/*.sqlite*
+**/*.db

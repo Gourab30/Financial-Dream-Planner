@@ -13,7 +13,7 @@ client = TestClient(app)
 def test_api_root():
     response = client.get("/")
     assert response.status_code == 200
-    assert response.json() == {"message": "AI Financial Dream Planner API Active"}
+    assert "DreamLedger" in response.text
 
 
 def test_api_get_cities():
@@ -80,7 +80,7 @@ def test_api_create_plan_unknown_city_returns_400():
     assert "Unknown city 'Atlantis'" in response.json()["detail"]
 
 
-def test_api_create_plan_no_goals_returns_400():
+def test_api_create_plan_no_goals_returns_422():
     payload = {
         "age": 24,
         "city": "Bangalore",
@@ -89,8 +89,8 @@ def test_api_create_plan_no_goals_returns_400():
         "savings_percent": 20.0,
     }
     response = client.post("/plan", json=payload)
-    assert response.status_code == 400
-    assert "At least one goal" in response.json()["detail"]
+    assert response.status_code == 422
+    assert "at least one financial goal" in response.json()["detail"]
 
 
 def test_api_create_plan_invalid_savings_percent_returns_422():

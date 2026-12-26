@@ -32,8 +32,8 @@ from sklearn.preprocessing import OneHotEncoder
 from sklearn.tree import DecisionTreeRegressor
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_PATH = os.path.join(ROOT_DIR, "data", "salary_data.csv")
-MODELS_DIR = os.path.join(ROOT_DIR, "models")
+DATA_PATH = os.path.join(ROOT_DIR, "data", "legacy", "salary_data.csv")
+MODELS_DIR = os.path.join(ROOT_DIR, "data", "legacy")
 METRICS_JSON_PATH = os.path.join(MODELS_DIR, "metrics.json")
 MODEL_CARD_PATH = os.path.join(MODELS_DIR, "MODEL_CARD.md")
 

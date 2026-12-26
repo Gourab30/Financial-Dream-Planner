@@ -67,13 +67,9 @@ def test_03_unknown_city_raises():
                                savings_percent=20, car_years=4)
 
 
-# 4. Unknown education/job role -> handled gracefully (unseen category, OneHotEncoder ignores it),
-#    still returns a numeric (non-crashing) prediction
-def test_04_unknown_education_job_role_handled_gracefully():
-    plan = planner.generate_plan(age=26, city="Chennai", education="PhD in Astrophysics",
-                                  job_role="Space Pirate", savings_percent=20, car_years=3)
-    assert isinstance(plan["predicted_monthly_salary"], float)
-
+def test_04_unknown_role():
+    with pytest.raises(ValueError,match="Unsupported job role"):
+        planner.generate_plan(city="Pune",job_role="Space Pirate",home_years=2)
 
 # 5. Invalid timeline: zero years must raise
 def test_05_zero_years_raises():

@@ -21,12 +21,12 @@ def test_fv_zero_years():
 
 
 def test_fv_negative_base_cost_raises():
-    with pytest.raises(ValueError, match="base_cost cannot be negative"):
+    with pytest.raises(ValueError, match="Base cost cannot be negative"):
         calc.calculate_future_goal_cost(-1000.0, 0.06, 3)
 
 
 def test_fv_negative_years_raises():
-    with pytest.raises(ValueError, match="years cannot be negative"):
+    with pytest.raises(ValueError, match="Years cannot be negative"):
         calc.calculate_future_goal_cost(1000.0, 0.06, -3)
 
 
@@ -45,17 +45,17 @@ def test_sip_zero_return_rate():
 
 
 def test_sip_zero_years_raises():
-    with pytest.raises(ValueError, match="years must be a positive integer"):
+    with pytest.raises(ValueError, match="Years must be positive"):
         calc.calculate_required_monthly_sip(500000.0, 0.09, 0)
 
 
 def test_sip_negative_years_raises():
-    with pytest.raises(ValueError, match="years must be a positive integer"):
+    with pytest.raises(ValueError, match="Years must be positive"):
         calc.calculate_required_monthly_sip(500000.0, 0.09, -2)
 
 
 def test_sip_negative_target_raises():
-    with pytest.raises(ValueError, match="target_amount cannot be negative"):
+    with pytest.raises(ValueError, match="Target amount cannot be negative"):
         calc.calculate_required_monthly_sip(-500000.0, 0.09, 5)
 
 
@@ -72,7 +72,7 @@ def test_check_feasibility_exceeds():
 
 
 def test_check_feasibility_invalid_salary_raises():
-    with pytest.raises(ValueError, match="projected_monthly_salary must be positive"):
+    with pytest.raises(ValueError, match="Monthly salary must be positive"):
         calc.check_feasibility(projected_monthly_salary=0.0, required_monthly_sip=5000.0)
 
 
